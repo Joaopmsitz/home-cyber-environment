@@ -282,3 +282,30 @@ The screenshot documents the active Wazuh Indexer, Wazuh Manager, Filebeat, and 
 The SIEM infrastructure is deployed and operational.
 
 WIN01 has not yet been onboarded as a Wazuh Agent.
+
+#### WIN01 Agent Onboarding
+
+**Date:** 2026-11-30
+
+| Parameter | Value |
+|---|---|
+| VM | WIN01 |
+| Agent Version | `4.14.8` |
+| Manager IP | `192.168.10.20` |
+| Agent Name | `WIN01` |
+| Authentication | Successful |
+| Service | WazuhSvc — Running |
+
+**Validation**
+- Wazuh Agent installation: PASS
+- Manager configuration: PASS
+- Agent authentication: PASS
+- Wazuh Agent service status: PASS
+- Dashboard agent status: PENDING
+- Sysmon event ingestion: PENDING
+
+**Evidence 02 - WIN01 Wazuh Agent Service**
+
+![WIN01 Wazuh Agent service validation](screenshots/phase-04-siem/WIN01/win01-agent-service-running.png)
+
+The screenshot documents the Wazuh Agent service running on WIN01 after successful authentication with SIEM01.
