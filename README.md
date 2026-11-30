@@ -54,7 +54,7 @@ The lab is designed as a segmented virtual enterprise environment using **pfSens
         └────────┬────────┘
                  │
               Wazuh
-          SIEM (Planned)
+          SIEM (Operational)
                  │
                  ▼
        Detection & Investigation
@@ -165,7 +165,7 @@ The lab is being developed incrementally, with each phase validated before movin
 | 1     | Network Infrastructure — pfSense, GREEN/ORANGE                   | ✅      |
 | 2     | Active Directory — DC01, WIN01, domain join                      | ✅      |
 | 3     | Security Telemetry — Sysmon, CrowdSec                            | ✅      |
-| 4     | SIEM — Wazuh deployment & dashboards                             | 🟡     |
+| 4     | SIEM — Wazuh deployment & dashboards                             | ✅     |
 | 5     | Attack Simulation — attacker VM & scenarios                      | ⬜      |
 | 6     | SOC Operations — investigation, MITRE mapping & incident reports | ⬜      |
 

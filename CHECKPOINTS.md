@@ -1,4 +1,4 @@
-﻿# Lab Checkpoints
+# Lab Checkpoints
 
 ## Phase 1 - Network Infrastructure
 
@@ -279,9 +279,7 @@ The screenshot documents the active Wazuh Indexer, Wazuh Manager, Filebeat, and 
 
 #### Current Scope
 
-The SIEM infrastructure is deployed and operational.
-
-WIN01 has not yet been onboarded as a Wazuh Agent.
+The Wazuh SIEM infrastructure is deployed and operational. WIN01 has been onboarded as a Wazuh Agent, and Sysmon and PowerShell telemetry have been received and verified on SIEM01.
 
 #### WIN01 Agent Onboarding
 
@@ -290,22 +288,37 @@ WIN01 has not yet been onboarded as a Wazuh Agent.
 | Parameter | Value |
 |---|---|
 | VM | WIN01 |
+| Operating System | Windows 11 Pro |
 | Agent Version | `4.14.8` |
+| Agent ID | `001` |
 | Manager IP | `192.168.10.20` |
 | Agent Name | `WIN01` |
 | Authentication | Successful |
 | Service | WazuhSvc — Running |
 
-**Validation**
+#### Validation
+
 - Wazuh Agent installation: PASS
 - Manager configuration: PASS
 - Agent authentication: PASS
-- Wazuh Agent service status: PASS
-- Dashboard agent status: PENDING
-- Sysmon event ingestion: PENDING
+- Agent status (Active): PASS
+- WIN01 to SIEM01 connectivity (TCP 1514/1515): PASS
+- Sysmon event ingestion: PASS
+- PowerShell Event ID 4104 ingestion: PASS
+- Temporary raw event archiving disabled after validation: PASS
+
+#### Evidence
 
 **Evidence 02 - WIN01 Wazuh Agent Service**
 
-![WIN01 Wazuh Agent service validation](screenshots/phase-04-siem/WIN01/win01-agent-service-running.png)
+![WIN01 Wazuh Agent service](screenshots/phase-04-siem/WIN01/win01-agent-service-running.png)
 
-The screenshot documents the Wazuh Agent service running on WIN01 after successful authentication with SIEM01.
+**Evidence 03 - WIN01 Sysmon Events Received**
+
+![WIN01 Sysmon events received by SIEM01](screenshots/phase-04-siem/SIEM01/win01-sysmon-events-received.png)
+
+**Evidence 04 - WIN01 PowerShell Event 4104**
+
+![WIN01 PowerShell events received by SIEM01](screenshots/phase-04-siem/SIEM01/win01-powershell-4104-received.png)
+
+The evidence documents successful agent onboarding and the reception of Sysmon and PowerShell telemetry by SIEM01.
