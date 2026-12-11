@@ -68,6 +68,8 @@ The lab is designed as a segmented virtual enterprise environment using **pfSens
 
 The architecture will evolve as new systems, security controls, telemetry sources, and attack scenarios are introduced.
 
+The attacker VM, Athena OS (ATTACKER01), is connected to the GREEN network at `192.168.10.103` for controlled security testing.
+
 The lab is intentionally isolated from production environments, allowing controlled security events and attack simulations to be generated without affecting external systems.
 
 For the complete network design, addressing scheme, segmentation, and architectural decisions, see [`docs/00-architecture.md`](docs/00-architecture.md).
@@ -85,7 +87,7 @@ For the complete network design, addressing scheme, segmentation, and architectu
 | Endpoint Telemetry            | Sysmon                              |
 | Security Engine               | CrowdSec                             |
 | SIEM                          | Wazuh                               |
-| Attack Simulation             | Kali Linux / other controlled tools |
+| Attack Simulation             | Athena OS / Atomic Red Team         |
 | Detection Framework           | MITRE ATT&CK                        |
 
 ---
@@ -99,7 +101,7 @@ For the complete network design, addressing scheme, segmentation, and architectu
 | `WIN01`       | Domain Workstation      | GREEN                | `192.168.10.100` |
 | `Linux01`     | DMZ Host                | ORANGE               | `192.168.20.x`   |
 | `SIEM01`      | Wazuh SIEM              | GREEN                | `192.168.10.20` |
-| `ATTACKER01`  | Attack Simulation       | TBD                  | `TBD`            |
+| `ATTACKER01` | Attack Simulation (Athena OS) | GREEN | `192.168.10.103` |
 
 ### Network Segmentation
 
@@ -166,7 +168,7 @@ The lab is being developed incrementally, with each phase validated before movin
 | 2     | Active Directory — DC01, WIN01, domain join                      | ✅      |
 | 3     | Security Telemetry — Sysmon, CrowdSec                            | ✅      |
 | 4     | SIEM — Wazuh deployment & dashboards                             | ✅     |
-| 5     | Attack Simulation — attacker VM & scenarios                      | ⬜      |
+| 5     | Attack Simulation — attacker VM & scenarios                      | 🟡 In Progress |
 | 6     | SOC Operations — investigation, MITRE mapping & incident reports | ⬜      |
 
 Detailed criteria, tasks, and validation steps for each phase are documented in [`CHECKPOINTS.md`](CHECKPOINTS.md).

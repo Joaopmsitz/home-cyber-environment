@@ -322,3 +322,66 @@ The Wazuh SIEM infrastructure is deployed and operational. WIN01 has been onboar
 ![WIN01 PowerShell events received by SIEM01](screenshots/phase-04-siem/SIEM01/win01-powershell-4104-received.png)
 
 The evidence documents successful agent onboarding and the reception of Sysmon and PowerShell telemetry by SIEM01.
+
+## Phase 5 - Attack Simulation
+
+### Checkpoint 05 - Attacker Environment and Atomic Red Team Preparation
+
+**Status:** In Progress — environment connectivity and test discovery validated; attack execution pending.
+
+**Date:** 2026-12-11
+
+#### Attacker VM Configuration
+
+| Parameter | Value |
+|---|---|
+| VM | Athena OS |
+| Role | Attack Simulation |
+| Interface | `enp0s3` |
+| IPv4 | `192.168.10.103` |
+| Network | SOC-GREEN |
+| Subnet | `192.168.10.0/24` |
+
+#### Network Connectivity Validation
+
+- Athena OS → DC01 (`192.168.10.10`): PASS
+- Athena OS → WIN01 (`192.168.10.100`): PASS after configuring a source-restricted ICMPv4 firewall rule.
+- WIN01 firewall remained enabled.
+- ICMPv4 inbound permission restricted to `192.168.10.103`.
+
+#### Atomic Red Team Installation
+
+| Parameter | Value |
+|---|---|
+| Target VM | WIN01 |
+| Invoke-AtomicRedTeam | `2.3.0` |
+| powershell-yaml | `0.4.12` |
+| Installation Path | `C:\AtomicRedTeam\atomics` |
+| Installation Option | `-NoPayloads` |
+| YAML Definitions | 351 |
+
+#### Validation
+
+- NuGet provider installation: PASS
+- PowerShell Gallery registration: PASS
+- Atomic Red Team module installation: PASS
+- Module import: PASS
+- `Invoke-AtomicTest` command availability: PASS
+- `Install-AtomicsFolder` function loaded: PASS
+- Atomics directory created: PASS
+- YAML definitions extracted: PASS
+- T1059.001 test discovery: PASS
+- Atomic attack execution: PENDING
+- Sysmon telemetry validation during attack simulation: PENDING
+- Wazuh detection validation: PENDING
+- Incident investigation and documentation: PENDING
+
+#### Evidence
+
+**Evidence 01 - Atomic Red Team Installation and Test Discovery**
+
+![Atomic Red Team installation and test discovery](screenshots/phase-05-attack-simulation/WIN01/atomic-red-team-installation-and-test-discovery.png)
+
+The screenshot documents the Atomic Red Team installation, 351 YAML definitions, and discovery of the T1059.001 PowerShell test entries without executing them.
+
+For the technical procedure and environment details, see [`docs/07-attack-detection-response.md`](docs/07-attack-detection-response.md).
