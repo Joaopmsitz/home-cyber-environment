@@ -206,6 +206,8 @@ Investigation results and detection coverage are tracked under:
 
 The objective is not only to generate alerts, but to understand **why an alert was triggered, what happened on the endpoint or network, how the activity maps to an adversary technique, and how the incident should be handled by a SOC analyst.**
 
+First validated custom Wazuh detection: Atomic Red Team test `T1059.001-17` on WIN01 generated a level-10 alert through custom rule `100501`, mapped to MITRE ATT&CK `T1059.001`. Alert triage, response, and incident reporting remain in progress.
+
 ---
 
 ## 📚 References & Resources

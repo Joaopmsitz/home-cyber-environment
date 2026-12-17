@@ -1,0 +1,12 @@
+<group name="local,windows,sysmon,">
+  <rule id="100501" level="10">
+    <if_sid>61603</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\powershell\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\s-e\s+[A-Za-z0-9+/]{40,}={0,2}</field>
+    <description>Encoded PowerShell command execution detected on $(win.system.computer)</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+    <group>attack,execution,powershell,</group>
+  </rule>
+</group>

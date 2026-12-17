@@ -385,3 +385,21 @@ The evidence documents successful agent onboarding and the reception of Sysmon a
 The screenshot documents the Atomic Red Team installation, 351 YAML definitions, and discovery of the T1059.001 PowerShell test entries without executing them.
 
 For the technical procedure and environment details, see [`docs/07-attack-detection-response.md`](docs/07-attack-detection-response.md).
+#### Detection Validation - Atomic Test #17
+
+**Validation Date:** 2026-12-16
+
+- Atomic Test `T1059.001-17` executed successfully on WIN01: PASS
+- Sysmon Event ID 1 recorded `powershell.exe` with encoded-command arguments: PASS
+- Custom Wazuh rule `100501` installed and configuration validated: PASS
+- Wazuh Manager service after rule deployment: Active
+- Wazuh alert `100501` generated at level 10 and visible in `wazuh-alerts-*`: PASS
+- MITRE ATT&CK mapping `T1059.001`: PASS
+- Event ID 4104 specifically tied to the Atomic execution: Not yet confirmed
+- Alert triage, response, recovery, and incident report: PENDING
+
+**Evidence 02 - Wazuh Custom Detection Alert**
+
+![Wazuh alert 100501](screenshots/phase-05-attack-simulation/SIEM01/wazuh-alert-100501-encoded-powershell.png)
+
+The evidence confirms that the custom rule matched the WIN01 Sysmon process-creation event and generated a level-10 Wazuh alert mapped to MITRE ATT&CK `T1059.001`.
