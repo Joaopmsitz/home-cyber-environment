@@ -74,7 +74,7 @@ This is a deliberate response decision: containment would have been disproportio
 
 ### Evidence 01 — Wazuh Custom Detection
 
-[`wazuh-alert-100501-encoded-powershell.png`](../../screenshots/phase-05-attack-simulation/SIEM01/wazuh-alert-100501-encoded-powershell.png)
+![Wazuh custom detection alert](../../screenshots/phase-05-attack-simulation/SIEM01/wazuh-alert-100501-encoded-powershell.png)
 
 ### Evidence 02 — Process Termination Verification
 
