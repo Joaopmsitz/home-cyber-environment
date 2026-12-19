@@ -380,7 +380,7 @@ The evidence documents successful agent onboarding and the reception of Sysmon a
 
 **Evidence 01 - Atomic Red Team Installation and Test Discovery**
 
-![Atomic Red Team installation and test discovery](screenshots/phase-05-attack-simulation/WIN01/atomic-red-team-installation-and-test-discovery.png)
+![Atomic Red Team installation and test discovery](https://raw.githubusercontent.com/Joaopmsitz/home-cyber-environment/main/screenshots/phase-05-attack-simulation/WIN01/atomic-red-team-installation-and-test-discovery.png)
 
 The screenshot documents the Atomic Red Team installation, 351 YAML definitions, and discovery of the T1059.001 PowerShell test entries without executing them.
 
