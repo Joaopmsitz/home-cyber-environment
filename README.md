@@ -29,73 +29,129 @@ The lab focuses on developing practical skills in:
 
 ## 🏗️ Architecture
 
-The Home SOC Lab is built around **pfSense network segmentation**, with an existing local SOC environment and planned DMZ, honeynet, and Azure hybrid-cloud extensions.
+The Home SOC Lab has an implemented on-premises environment and a separately documented target architecture for future Linux, honeynet, and Azure hybrid-cloud extensions.
 
-### Local Environment — VirtualBox
+### Current Architecture — Implemented
 
-```text
-                                  INTERNET
-                                     |
-                               VirtualBox NAT
-                                     |
-                              +--------------+
-                              |  SOC-pfSense |
-                              | WAN / Firewall|
-                              +-------+------+
-                                      |
-                +---------------------+----------------------+
-                |                     |                      |
-          GREEN LAN               ORANGE DMZ             HONEYNET
-       192.168.10.0/24         192.168.20.0/24        192.168.30.0/24
-          EXISTING                 PLANNED                 PLANNED
-                |                     |                      |
-      +---------+----------+         |               +------+------+
-      |         |          |         |               |             |
-    DC01      WIN01      SIEM01   Linux01        HONEYPOT01
-   AD / DNS  Windows /   Wazuh   Ubuntu Server    Cowrie
-              Sysmon     SIEM    DMZ host         SSH/Telnet
-      |
-  ATTACKER01
-   Athena OS
-  (controlled
-  simulations)
-
-  WIN01 -------- endpoint telemetry ---------------------> SIEM01
-  Linux01 ------ Linux security telemetry (planned) ------> SIEM01
-  HONEYPOT01 --- honeypot activity logs (planned) ---------> SIEM01
-  ATTACKER01 --- authorized test activity -------> WIN01 / future DMZ targets
-```
-
-**Current implementation:** GREEN and ORANGE networks are configured in pfSense. DC01, WIN01, SIEM01, and ATTACKER01 are deployed in GREEN. ATTACKER01 (Athena OS) currently uses `192.168.10.103`. The first Windows detection and incident-response workflow is documented in this repository.
-
-**Planned local extensions:**
-- **Linux01:** Ubuntu Server in ORANGE, proposed address `192.168.20.10`, monitored by the Wazuh Agent.
-- **HONEYNET:** a dedicated, isolated network in pfSense, proposed subnet `192.168.30.0/24`.
-- **HONEYPOT01:** a separate Ubuntu Server VM in HONEYNET running Cowrie for controlled SSH/Telnet deception and telemetry collection.
-
-The honeynet will be isolated from GREEN and ORANGE. Firewall rules will allow only explicitly required management and log-forwarding traffic. The honeypot will not receive unrestricted access to internal systems or the Internet.
-
-### Planned Hybrid Cloud Extension — Microsoft Azure
+The diagram below represents the environment that is currently deployed and validated. The ORANGE network is configured on pfSense, but it does not yet contain the planned Linux server.
 
 ```text
-          LOCAL HOME SOC LAB                         MICROSOFT AZURE
-      +--------------------------+             +--------------------------+
-      |       SOC-pfSense        |             |       Azure VNet         |
-      |                          |             |       10.20.0.0/16        |
-      | GREEN / ORANGE /         |             |                          |
-      | HONEYNET                 |             |  Linux VM / Cloud        |
-      |                          |             |  Honeypot (future)       |
-      +------------+-------------+             +------------+-------------+
-                   |                                        |
-                   +---------- Site-to-Site IPsec ----------+
-                         (planned; not configured)
+                              INTERNET
+                                 |
+                           VirtualBox NAT
+                                 |
+                         +---------------+
+                         |  SOC-pfSense  |
+                         | WAN / Firewall|
+                         +-------+-------+
+                                 |
+               +-----------------+-----------------+
+               |                                   |
+       GREEN — 192.168.10.0/24           ORANGE — 192.168.20.0/24
+           Internal LAN                         DMZ (empty)
+               |                                   |
+     +---------+----------+----------+             |
+     |         |          |          |             |
+   DC01      WIN01      SIEM01   ATTACKER01        |
+  AD / DNS  Windows /   Wazuh     Athena OS        |
+             Sysmon     SIEM    Controlled tests   |
+     |         |          |          |             |
+     |         +----------+----------+             |
+     |             telemetry / SOC workflow       |
+     +--------------------------------------------+
+                           |
+                           v
+                Detection & Investigation
+                           |
+                           v
+                  MITRE ATT&CK Mapping
+                           |
+                           v
+                 Response & Incident Report
 ```
 
-The Azure environment is a future extension, not part of the currently deployed lab. The proposed design uses an Azure VNet (`10.20.0.0/16`) with isolated subnets and Network Security Groups. A Site-to-Site IPsec VPN between pfSense and Azure may be added after validating subscription eligibility, remaining student credit, and ongoing gateway costs.
+**Implemented components:**
 
-The initial hybrid objective is to monitor a cloud Linux workload alongside the on-premises endpoints. A cloud honeypot and Microsoft Sentinel integration are optional later experiments; Wazuh remains the primary SIEM for the initial implementation.
+| Component | Network | Address | Status |
+|---|---|---|---|
+| SOC-pfSense | WAN / GREEN / ORANGE | GREEN: `192.168.10.1`; ORANGE: `192.168.20.1` | Configured |
+| DC01 | GREEN | `192.168.10.10` | Deployed |
+| WIN01 | GREEN | `192.168.10.100` | Deployed; Sysmon and Wazuh Agent onboarded |
+| SIEM01 | GREEN | `192.168.10.20` | Deployed; Wazuh all-in-one |
+| ATTACKER01 | GREEN | `192.168.10.103` | Deployed; Athena OS |
 
-The lab is intentionally isolated from production environments. Any attack simulations are restricted to systems intentionally deployed and controlled for this project.
+### Planned Target Architecture — Local Honeynet and Azure
+
+The following is the intended expansion. These systems and connections are **not deployed yet**.
+
+```text
+                         LOCAL HOME SOC LAB
+                         ------------------
+                              INTERNET
+                                 |
+                           VirtualBox NAT
+                                 |
+                         +---------------+
+                         |  SOC-pfSense  |
+                         |   Firewall    |
+                         +-------+-------+
+                                 |
+             +-------------------+--------------------+
+             |                   |                    |
+           GREEN               ORANGE               HONEYNET
+       192.168.10.0/24      192.168.20.0/24      192.168.30.0/24
+        EXISTING              PLANNED HOST            PLANNED
+             |                   |                    |
+     +-------+-------+       Linux01             HONEYPOT01
+     |       |       |    Ubuntu Server             Cowrie
+   DC01    WIN01   SIEM01  Wazuh Agent           SSH / Telnet
+             |       ^                             |
+         ATTACKER01  |                             |
+          Athena OS  +------ security logs --------+
+             |
+             +---- controlled tests against approved lab targets
+
+                 SIEM01 — Wazuh monitoring
+                            |
+                   Detection / Hunting
+                            |
+                   Incident Response
+
+
+                 MICROSOFT AZURE (PLANNED)
+                 -------------------------
+                       Azure VNet
+                     10.20.0.0/16
+                            |
+                 +----------+----------+
+                 |                     |
+             Cloud Linux VM      Cloud Honeypot
+              (planned)             (future)
+                 |
+          Cloud telemetry
+                 |
+       Optional hybrid Site-to-Site
+             IPsec VPN
+                 |
+             SOC-pfSense
+```
+
+**Planned components:**
+
+| Component | Network | Proposed address | Purpose |
+|---|---|---|---|
+| Linux01 | ORANGE | `192.168.20.10` | Ubuntu Server, legitimate DMZ workload, Wazuh Agent |
+| HONEYNET segment | Separate pfSense interface | `192.168.30.0/24` | Isolated network for deception systems |
+| HONEYPOT01 | HONEYNET | `192.168.30.10` | Ubuntu Server running Cowrie SSH/Telnet honeypot |
+| Azure VNet | Microsoft Azure | `10.20.0.0/16` | Isolated cloud network |
+| Azure Linux VM | Azure VNet subnet | `10.20.1.10` | Cloud workload and Wazuh telemetry |
+| Azure cloud honeypot | Azure VNet subnet | To be defined | Optional later experiment |
+
+The planned honeynet will be isolated from GREEN and ORANGE. Firewall rules will permit only explicitly required management and telemetry flows. Honeypot systems will not have unrestricted access to internal systems.
+
+The Azure extension will be designed only after checking the active student subscription, remaining credit, and estimated operating costs. A Site-to-Site IPsec VPN between pfSense and Azure is optional and will not be provisioned until its ongoing cost is understood. Wazuh remains the primary SIEM for the initial hybrid experiment; Microsoft Sentinel may be evaluated separately.
+
+All attack simulations are restricted to systems intentionally deployed and controlled for this project.
 
 For implementation details and validation history, see [`CHECKPOINTS.md`](CHECKPOINTS.md) and the technical documentation under [`docs/`](docs/).
 
@@ -119,33 +175,34 @@ For implementation details and validation history, see [`CHECKPOINTS.md`](CHECKP
 
 ## 🖥️ Lab Environment
 
-| Hostname | Role | Network | IP Address / Status |
+### Deployed Systems
+
+| Hostname | Role | Network | IP Address |
 |---|---|---|---|
-| `SOC-pfSense` | Firewall / Router | WAN / GREEN / ORANGE | Gateways: `.1` |
+| `SOC-pfSense` | Firewall / Router | WAN / GREEN / ORANGE | GREEN: `192.168.10.1`; ORANGE: `192.168.20.1` |
 | `DC01` | Active Directory / DNS | GREEN | `192.168.10.10` |
 | `WIN01` | Windows endpoint / Sysmon | GREEN | `192.168.10.100` |
 | `SIEM01` | Wazuh all-in-one SIEM | GREEN | `192.168.10.20` |
 | `ATTACKER01` | Athena OS / authorized simulations | GREEN | `192.168.10.103` |
-| `Linux01` | Ubuntu Server / DMZ host | ORANGE | Planned: `192.168.20.10` |
-| `HONEYPOT01` | Ubuntu Server / Cowrie honeypot | HONEYNET | Planned: `192.168.30.10` |
-| Azure Linux VM | Cloud workload / future telemetry source | Azure VNet | Planned: `10.20.1.10` |
+
+### Planned Systems
+
+| Hostname | Role | Network | Proposed IP |
+|---|---|---|---|
+| `Linux01` | Ubuntu Server / DMZ workload | ORANGE | `192.168.20.10` |
+| `HONEYPOT01` | Ubuntu Server / Cowrie honeypot | HONEYNET | `192.168.30.10` |
+| Azure Linux VM | Cloud workload | Azure VNet | `10.20.1.10` |
+| Azure cloud honeypot | Optional cloud deception workload | Azure VNet | To be defined |
 
 ### Network Segmentation
 
 | Network | Purpose | Subnet | Status |
 |---|---|---|---|
-| WAN | Internet connectivity through VirtualBox NAT | DHCP | Existing |
-| GREEN | Internal enterprise / SOC network | `192.168.10.0/24` | Existing |
+| WAN | Internet connectivity through VirtualBox NAT | DHCP | Configured |
+| GREEN | Internal enterprise / SOC network | `192.168.10.0/24` | Configured and in use |
 | ORANGE | DMZ for Linux services | `192.168.20.0/24` | Configured; Linux host planned |
 | HONEYNET | Isolated honeypot network | `192.168.30.0/24` | Planned |
 | Azure VNet | Hybrid cloud workloads | `10.20.0.0/16` | Planned |
-
-------- | --------------------------- | ----------------- | -------------- |
-| WAN     | Internet connectivity       | VirtualBox NAT    | DHCP           |
-| GREEN   | Internal enterprise network | `192.168.10.0/24` | `192.168.10.1` |
-| ORANGE  | DMZ / exposed services      | `192.168.20.0/24` | `192.168.20.1` |
-
----
 
 ## 📁 Repository Structure
 
