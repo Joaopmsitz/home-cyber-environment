@@ -144,11 +144,11 @@ The deployed rule is version-controlled at [`configs/wazuh/rules/100501-encoded-
 
 The screenshot documents the custom Wazuh rule `100501`, level `10`, the WIN01 agent, Sysmon Event ID 1, and MITRE ATT&CK technique `T1059.001`.
 
-### Remaining Validation
+### Validation Summary
 
 - Sysmon Event ID 1 received and matched by the custom Wazuh rule: PASS
 - Wazuh alert generated and indexed: PASS
-- PowerShell Event ID 4104 specifically associated with Atomic Test #17: Not yet confirmed
+- PowerShell Event ID 4104 specifically associated with Atomic Test #17: Not confirmed; the validated detection relies on Sysmon Event ID 1.
 - Alert triage and process-context investigation: PASS — authorized Atomic simulation confirmed
 - Response decision and process-state verification: PASS — no containment required for the authorized benign test
 - Incident report: PASS — `detections/incident-reports/INC-001-encoded-powershell-simulation.md`
