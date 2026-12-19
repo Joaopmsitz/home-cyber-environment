@@ -32,43 +32,42 @@ The lab focuses on developing practical skills in:
 The lab is designed as a segmented virtual enterprise environment using **pfSense** as the network security boundary.
 
 ```text
-                              Internet
-                                  │
-                           VirtualBox NAT
-                                  │
-                           ┌─────────────┐
-                           │  SOC-pfSense │
-                           │ Firewall / FW│
-                           └──────┬──────┘
-                                  │
-                 ┌────────────────┴────────────────┐
-                 │                                 │
-              GREEN                             ORANGE
-          Internal LAN                            DMZ
-                 │                                 │
-        ┌────────┴────────┐                        │
-        │                 │                        │
-      DC01              WIN01                   Linux01
-   AD / DNS       Workstation / Sysmon           DMZ Host
-        │                 │
-        └────────┬────────┘
-                 │
-              Wazuh
-          SIEM (Operational)
-                 │
-                 ▼
-       Detection & Investigation
-                 │
-                 ▼
-        MITRE ATT&CK Mapping
-                 │
-                 ▼
-        Response & Incident Report
+                                Internet
+                                    │
+                             VirtualBox NAT
+                                    │
+                           ┌────────────────┐
+                           │   SOC-pfSense  │
+                           │ WAN / Firewall │
+                           └───────┬────────┘
+                                   │
+                 ┌─────────────────┴─────────────────┐
+                 │                                   │
+        GREEN — 192.168.10.0/24           ORANGE — 192.168.20.0/24
+             Internal LAN                           DMZ
+                 │                                   │
+     ┌───────────┼───────────┬───────────┐      ┌────┴─────────────┐
+     │           │           │           │      │                  │
+   DC01        WIN01       SIEM01     ATTACKER01 Linux01
+  AD / DNS   Windows /    Wazuh      Athena OS   Ubuntu Server
+              Sysmon      SIEM       Simulation  (planned)
+                               
+     WIN01 ─────────────── security telemetry ───────────────► SIEM01
+     ATTACKER01 ───────── controlled test activity ─────────► WIN01
+     ATTACKER01 ───────── future DMZ testing ────────────────► Linux01
+
+                    Detection & Investigation
+                              │
+                              ▼
+                      MITRE ATT&CK Mapping
+                              │
+                              ▼
+                   Response & Incident Report
 ```
 
 The architecture will evolve as new systems, security controls, telemetry sources, and attack scenarios are introduced.
 
-The attacker VM, Athena OS (ATTACKER01), is connected to the GREEN network at `192.168.10.103` for controlled security testing.
+The attacker VM, Athena OS (ATTACKER01), is currently connected to the GREEN network at `192.168.10.103` for controlled security testing. The Linux DMZ host (Linux01) is a planned addition; it will be attached to the ORANGE network and can later host a deliberately deployed honeypot. Ubuntu Server alone is not a honeypot.
 
 The lab is intentionally isolated from production environments, allowing controlled security events and attack simulations to be generated without affecting external systems.
 
@@ -99,7 +98,7 @@ For the complete network design, addressing scheme, segmentation, and architectu
 | `SOC-pfSense` | Firewall / Router       | WAN / GREEN / ORANGE | `.1`             |
 | `DC01`        | Domain Controller / DNS | GREEN                | `192.168.10.10`  |
 | `WIN01`       | Domain Workstation      | GREEN                | `192.168.10.100` |
-| `Linux01`     | DMZ Host                | ORANGE               | `192.168.20.x`   |
+| `Linux01 (planned)` | Ubuntu Server / DMZ host | ORANGE            | `192.168.20.x` (planned) |
 | `SIEM01`      | Wazuh SIEM              | GREEN                | `192.168.10.20` |
 | `ATTACKER01` | Attack Simulation (Athena OS) | GREEN | `192.168.10.103` |
 
