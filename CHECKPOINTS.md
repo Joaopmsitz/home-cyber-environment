@@ -428,7 +428,7 @@ The evidence confirms that the custom rule matched the WIN01 Sysmon process-crea
 - No endpoint isolation performed; containment was not warranted for the approved benign test: PASS
 - Process-state verification recorded: PASS
 - Wazuh Manager remained active after custom-rule deployment: PASS
-- Incident report created: [`INC-001-encoded-powershell-simulation.md`](detections/incident-reports/INC-001-encoded-powershell-simulation.md)
+- Incident report created: [`INC-001-T1059.001-encoded-powershell-simulation.md`](detections/incident-reports/INC-001-T1059.001-encoded-powershell-simulation.md)
 
 #### Evidence
 
@@ -452,6 +452,6 @@ The checkpoint validates one end-to-end SOC workflow. Broader detection coverage
 - Wazuh indexed seven matching WIN01 Sysmon Event ID `1` Discover hits: PASS.
 - Existing Wazuh rules `92031`, `92032`, `92036`, and `92052` observed: PASS.
 - Dedicated custom Wazuh detection for T1016: Not implemented or validated.
-- Incident report: [`INC-002-network-configuration-discovery-t1016.md`](detections/incident-reports/INC-002-network-configuration-discovery-t1016.md).
+- Incident report: [`INC-002-T1016-network-configuration-discovery.md`](detections/incident-reports/INC-002-T1016-network-configuration-discovery.md).
 
 Evidence is stored under `screenshots/phase-06-soc-operations/`. See the incident report for endpoint, SIEM, and investigation details.

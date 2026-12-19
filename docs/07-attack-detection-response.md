@@ -151,13 +151,13 @@ The screenshot documents the custom Wazuh rule `100501`, level `10`, the WIN01 a
 - PowerShell Event ID 4104 specifically associated with Atomic Test #17: Not confirmed; the validated detection relies on Sysmon Event ID 1.
 - Alert triage and process-context investigation: PASS — authorized Atomic simulation confirmed
 - Response decision and process-state verification: PASS — no containment required for the authorized benign test
-- Incident report: PASS — `detections/incident-reports/INC-001-encoded-powershell-simulation.md`
+- Incident report: PASS — `detections/incident-reports/INC-001-T1059.001-encoded-powershell-simulation.md`
 
 ## Incident Triage and Response
 
 The alert was investigated as an authorized Atomic Red Team simulation. The alert's agent, process image, command line, parent process, user, Sysmon Event ID, and MITRE mapping were reviewed. The test child process PID `8400` was confirmed absent during the post-execution process check. Because the activity was an approved benign lab test and no active malicious process remained, no host isolation or account containment was warranted.
 
-The incident disposition is **Authorized Security Test / Benign Positive — Closed** for this specific scenario. The investigation and response record is available in [`detections/incident-reports/INC-001-encoded-powershell-simulation.md`](../detections/incident-reports/INC-001-encoded-powershell-simulation.md). The process-state evidence is [`incident-process-termination.png`](../screenshots/phase-05-attack-simulation/WIN01/incident-process-termination.png).
+The incident disposition is **Authorized Security Test / Benign Positive — Closed** for this specific scenario. The investigation and response record is available in [`detections/incident-reports/INC-001-T1059.001-encoded-powershell-simulation.md`](../detections/incident-reports/INC-001-T1059.001-encoded-powershell-simulation.md). The process-state evidence is [`incident-process-termination.png`](../screenshots/phase-05-attack-simulation/WIN01/incident-process-termination.png).
 
 PowerShell Event ID `4104` tied specifically to the Atomic execution was not confirmed; the validated detection path for this scenario is Sysmon Event ID `1` → Wazuh rule `100501` → level-10 alert.
 
