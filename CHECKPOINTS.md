@@ -395,8 +395,8 @@ For the technical procedure and environment details, see [`docs/07-attack-detect
 - Wazuh Manager service after rule deployment: Active
 - Wazuh alert `100501` generated at level 10 and visible in `wazuh-alerts-*`: PASS
 - MITRE ATT&CK mapping `T1059.001`: PASS
-- Event ID 4104 specifically tied to the Atomic execution: Not yet confirmed
-- Alert triage, response, recovery, and incident report: PENDING
+- Event ID 4104 specifically tied to the Atomic execution: Not confirmed; not required for the validated Sysmon-based detection.
+- Alert triage, response, recovery, and incident report: PASS — completed and documented in Phase 6 / INC-001.
 
 **Evidence 02 - Wazuh Custom Detection Alert**
 
