@@ -4,7 +4,7 @@ A virtualized Security Operations Center (SOC) lab built from scratch using Virt
 
 The lab is initially inspired by the **Building a SOC Lab at Home** learning path from LetsDefend, but is independently expanded and customized to develop practical Blue Team and SOC skills.
 
-> **Status:** 🟡 In Progress
+> **Status:** ✅ v1.0 core SOC workflow validated
 
 ---
 
@@ -168,8 +168,8 @@ The lab is being developed incrementally, with each phase validated before movin
 | 2     | Active Directory — DC01, WIN01, domain join                      | ✅      |
 | 3     | Security Telemetry — Sysmon, CrowdSec                            | ✅      |
 | 4     | SIEM — Wazuh deployment & dashboards                             | ✅     |
-| 5     | Attack Simulation — attacker VM & scenarios                      | 🟡 In Progress |
-| 6     | SOC Operations — investigation, MITRE mapping & incident reports | ⬜      |
+| 5     | Attack Simulation — attacker VM & scenarios                      | ✅ Validated |
+| 6     | SOC Operations — investigation, MITRE mapping & incident reports | ✅ Validated |
 
 Detailed criteria, tasks, and validation steps for each phase are documented in [`CHECKPOINTS.md`](CHECKPOINTS.md).
 
@@ -206,7 +206,7 @@ Investigation results and detection coverage are tracked under:
 
 The objective is not only to generate alerts, but to understand **why an alert was triggered, what happened on the endpoint or network, how the activity maps to an adversary technique, and how the incident should be handled by a SOC analyst.**
 
-First validated custom Wazuh detection: Atomic Red Team test `T1059.001-17` on WIN01 generated a level-10 alert through custom rule `100501`, mapped to MITRE ATT&CK `T1059.001`. Alert triage, response, and incident reporting remain in progress.
+The first scoped SOC workflow is validated: Atomic Red Team test `T1059.001-17` generated Sysmon Event ID 1 telemetry, matched custom Wazuh rule `100501` (level 10), and was triaged as an authorized benign simulation. The response decision, process-state verification, and incident report are documented in [`INC-001`](detections/incident-reports/INC-001-encoded-powershell-simulation.md). This v1.0 baseline demonstrates one end-to-end scenario; broader detection coverage remains a future extension.
 
 ---
 

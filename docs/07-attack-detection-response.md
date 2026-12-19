@@ -2,9 +2,8 @@
 
 ## Status
 
-🟡 In Progress
-
-The attacker environment and Atomic Red Team preparation have been validated. Controlled test execution, SIEM detection validation, and incident investigation are pending.
+✅ First end-to-end detection and scoped incident response validated
+The attacker environment, Atomic Red Team execution, custom Wazuh detection, and first scoped incident triage have been validated.
 
 ## Lab Environment
 
@@ -86,7 +85,7 @@ MITRE ATT&CK technique:
 
 The command displayed the available test definitions without executing them.
 
-**Important:** No Atomic Red Team attack tests have been executed at this checkpoint.
+**Execution status:** Atomic Test `T1059.001-17` was subsequently executed successfully and detected by custom Wazuh rule `100501`; see the Detection Validation and Incident Response sections below.
 
 ## Evidence
 
@@ -96,15 +95,6 @@ The command displayed the available test definitions without executing them.
 
 The screenshot documents the installation process, successful creation of the Atomics directory, validation of 351 YAML definitions, and discovery of the T1059.001 test entries.
 
-## Next Steps
-
-1. Select a controlled Atomic Red Team test.
-2. Review its prerequisites and expected behavior.
-3. Execute the test against WIN01.
-4. Validate Sysmon telemetry.
-5. Confirm event ingestion and detection in Wazuh.
-6. Map the observed activity to MITRE ATT&CK.
-7. Document the investigation and response.
 ## Detection Validation - Atomic Test #17
 
 **Status:** Detection validated — first custom Wazuh alert successfully generated and indexed.
@@ -159,6 +149,18 @@ The screenshot documents the custom Wazuh rule `100501`, level `10`, the WIN01 a
 - Sysmon Event ID 1 received and matched by the custom Wazuh rule: PASS
 - Wazuh alert generated and indexed: PASS
 - PowerShell Event ID 4104 specifically associated with Atomic Test #17: Not yet confirmed
-- Alert triage and process-context investigation: PENDING
-- Response action and recovery validation: PENDING
-- Incident report: PENDING
+- Alert triage and process-context investigation: PASS — authorized Atomic simulation confirmed
+- Response decision and process-state verification: PASS — no containment required for the authorized benign test
+- Incident report: PASS — `detections/incident-reports/INC-001-encoded-powershell-simulation.md`
+
+## Incident Triage and Response
+
+The alert was investigated as an authorized Atomic Red Team simulation. The alert's agent, process image, command line, parent process, user, Sysmon Event ID, and MITRE mapping were reviewed. The test child process PID `8400` was confirmed absent during the post-execution process check. Because the activity was an approved benign lab test and no active malicious process remained, no host isolation or account containment was warranted.
+
+The incident disposition is **Authorized Security Test / Benign Positive — Closed** for this specific scenario. The investigation and response record is available in [`detections/incident-reports/INC-001-encoded-powershell-simulation.md`](../detections/incident-reports/INC-001-encoded-powershell-simulation.md). The process-state evidence is [`incident-process-termination.png`](../screenshots/phase-05-attack-simulation/WIN01/incident-process-termination.png).
+
+PowerShell Event ID `4104` tied specifically to the Atomic execution was not confirmed; the validated detection path for this scenario is Sysmon Event ID `1` → Wazuh rule `100501` → level-10 alert.
+
+## Scope and Limitations
+
+This validation demonstrates one controlled detection and response workflow for MITRE ATT&CK `T1059.001`. It does not establish comprehensive PowerShell detection coverage or validate additional ATT&CK techniques. Further rules, tuning, and scenarios are optional extensions beyond this first validated workflow.

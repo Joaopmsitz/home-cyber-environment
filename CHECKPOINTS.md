@@ -327,7 +327,7 @@ The evidence documents successful agent onboarding and the reception of Sysmon a
 
 ### Checkpoint 05 - Attacker Environment and Atomic Red Team Preparation
 
-**Status:** In Progress — environment connectivity and test discovery validated; attack execution pending.
+**Status:** Validated — controlled Atomic execution and custom Wazuh detection confirmed.
 
 **Date:** 2026-12-11
 
@@ -371,10 +371,10 @@ The evidence documents successful agent onboarding and the reception of Sysmon a
 - Atomics directory created: PASS
 - YAML definitions extracted: PASS
 - T1059.001 test discovery: PASS
-- Atomic attack execution: PENDING
-- Sysmon telemetry validation during attack simulation: PENDING
-- Wazuh detection validation: PENDING
-- Incident investigation and documentation: PENDING
+- Atomic attack execution (`T1059.001-17`): PASS
+- Sysmon Event ID 1 telemetry validation during attack simulation: PASS
+- Custom Wazuh rule `100501` and level-10 alert validation: PASS
+- First incident triage and documentation: PASS
 
 #### Evidence
 
@@ -403,3 +403,41 @@ For the technical procedure and environment details, see [`docs/07-attack-detect
 ![Wazuh alert 100501](screenshots/phase-05-attack-simulation/SIEM01/wazuh-alert-100501-encoded-powershell.png)
 
 The evidence confirms that the custom rule matched the WIN01 Sysmon process-creation event and generated a level-10 Wazuh alert mapped to MITRE ATT&CK `T1059.001`.
+
+## Phase 6 - SOC Operations
+
+### Checkpoint 06 - First Alert Investigation and Response
+
+**Status:** Validated for the first controlled scenario.
+
+**Date:** 2026-12-19
+
+#### Incident Triage
+
+- Wazuh alert `100501`, level `10`, identified on WIN01: PASS
+- Source event correlated to Sysmon Event ID `1`: PASS
+- Process command line and parent process reviewed: PASS
+- Activity correlated with authorized Atomic Test `T1059.001-17`: PASS
+- MITRE ATT&CK mapping `T1059.001`: PASS
+- Child process PID `8400` confirmed no longer running: PASS
+- PowerShell Event ID `4104` specifically tied to the Atomic test: Not confirmed; not required for the validated Sysmon-based detection.
+
+#### Response and Recovery
+
+- Incident classified as authorized security testing / benign positive: PASS
+- No endpoint isolation performed; containment was not warranted for the approved benign test: PASS
+- Process-state verification recorded: PASS
+- Wazuh Manager remained active after custom-rule deployment: PASS
+- Incident report created: [`INC-001-encoded-powershell-simulation.md`](detections/incident-reports/INC-001-encoded-powershell-simulation.md)
+
+#### Evidence
+
+**Evidence 01 - Process Termination Verification**
+
+![WIN01 process termination verification](screenshots/phase-05-attack-simulation/WIN01/incident-process-termination.png)
+
+**Evidence 02 - Wazuh Detection Alert**
+
+![Wazuh custom detection alert](screenshots/phase-05-attack-simulation/SIEM01/wazuh-alert-100501-encoded-powershell.png)
+
+The checkpoint validates one end-to-end SOC workflow. Broader detection coverage and additional scenarios remain optional future improvements.
