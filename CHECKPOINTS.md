@@ -441,3 +441,17 @@ The evidence confirms that the custom rule matched the WIN01 Sysmon process-crea
 ![Wazuh custom detection alert](screenshots/phase-05-attack-simulation/SIEM01/wazuh-alert-100501-encoded-powershell.png)
 
 The checkpoint validates one end-to-end SOC workflow. Broader detection coverage and additional scenarios remain optional future improvements.
+
+
+### Additional Investigation — INC-002: Network Configuration Discovery
+
+**Date:** 2026-12-19
+
+- Authorized Atomic Red Team test `T1016-1` executed on WIN01: PASS (exit code `0`).
+- Sysmon Event ID `1` process-creation telemetry observed on WIN01: PASS.
+- Wazuh indexed seven matching WIN01 Sysmon Event ID `1` Discover hits: PASS.
+- Existing Wazuh rules `92031`, `92032`, `92036`, and `92052` observed: PASS.
+- Dedicated custom Wazuh detection for T1016: Not implemented or validated.
+- Incident report: [`INC-002-network-configuration-discovery-t1016.md`](detections/incident-reports/INC-002-network-configuration-discovery-t1016.md).
+
+Evidence is stored under `screenshots/phase-06-soc-operations/`. See the incident report for endpoint, SIEM, and investigation details.
